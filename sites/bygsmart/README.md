@@ -25,3 +25,8 @@ and add `og/home.png` if it does not exist yet.
 Camera fit for the finale: `sites/_omniware/tools/fit-camera.example.json` holds
 the measured villa corners; the pose `POSES[7]` in `house3d.js` and
 `#villaImg { object-position: 22% 50% }` in the CSS must keep the same crop (0.22).
+
+Hosted preview: `python3 sites/bygsmart/preview/build.py <out> https://cdn.jsdelivr.net/npm google`
+builds the labelled design preview that is published as a claude.ai artifact
+(badge, noindex, no live-site identity; libraries from jsDelivr, fonts from
+Google Fonts). The site itself (this folder) is what goes to bygsmart.com.

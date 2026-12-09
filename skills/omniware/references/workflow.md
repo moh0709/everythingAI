@@ -106,13 +106,23 @@ git add sites/my-brand sites/_omniware && git commit && git push
 Give the person something to watch: `tools/record.mjs` renders the film to an
 MP4 (desktop, and `--mobile`), which you can send as a file.
 
-Publish with `publish_files` (artifacts server): every file of the site,
-including `omniware/`, excluding `.shots/`. Read the artifacts `guide` pages
+Publish with `publish_files` (artifacts server): every file of the site
+except `.shots/`. Publish only files you wrote or have read: load the vendored
+libraries from jsDelivr's `/npm/` path instead (pinned versions; check the
+bytes match with `npm pack <pkg>@<version>` and `cmp`; three r18x ships
+`build/three.module.js` + `three.core.js`, not a single minified file) and
+fonts from Google Fonts, and look at every image before it goes out. Test that
+build locally first by pointing the same paths at the unpacked npm files.
+`sites/bygsmart/preview/build.py` is a worked example. Read the artifacts `guide` pages
 topic first in a session. Do not publish a page that carries a real
 organization's name, logo, domain or legal details as an artifact, even when the
 person says it is theirs: deliver it as files (repository branch, preview video,
-screenshots) for them to deploy on their own domain. Concept sites with a
-neutral placeholder brand can be published. Then report to the person:
+screenshots) for them to deploy on their own domain. If the person asks for
+a hosted preview of their own brand's site, publish a clearly labelled
+design preview: a visible "design preview, not the live site" badge,
+`noindex`, and without the live site's canonical URL, Open Graph tags and
+company structured data. Concept sites with a neutral placeholder brand can be
+published as they are. Then report to the person:
 
 - the link, and what each scene does (short);
 - what was verified, and on what (headless Chromium with SwiftShader is not a

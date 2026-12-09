@@ -10,6 +10,8 @@ S=sites/my-brand
 node sites/_omniware/tools/shoot.mjs $S --t every:1 --sheet --freeze --query fast --out /tmp/shots/d
 node sites/_omniware/tools/shoot.mjs $S --t every:1 --sheet --freeze --query fast --mobile --out /tmp/shots/m
 node sites/_omniware/tools/shoot.mjs $S --t 0,27.2,29.6 --w 2560 --h 1080 --query fast   # ultra-wide
+node sites/_omniware/tools/shoot.mjs $S --t every:1 --w 1280 --h 600 --query fast --sheet  # short laptop
+node sites/_omniware/tools/shoot.mjs $S --t every:1 --w 1366 --h 657 --query fast --sheet  # 1366x768 minus browser chrome
 node sites/_omniware/tools/shoot.mjs $S --t 12.5,12.75,13,13.25 --query fast            # a transition, finely
 ```
 
@@ -29,6 +31,18 @@ so WebGL works headless.
 - [ ] Numbers are final when the scene is fully on screen, and they add up.
 - [ ] 3D: no z-fighting, no floating objects, shadows present, nothing under the ground.
 - [ ] Labels on 3D points sit on their points and hide when their point is behind the camera.
+
+## Short desktop screens (600 to 860 px tall)
+
+Real laptop viewports are shorter than their screens: 1280x720 leaves about
+600 px, 1366x768 about 657 px, a MacBook Air about 790 px. Design for 900 px,
+then add `@media (min-width: 761px) and (max-height: 860px)` (tighter titles
+with `min(var(--h2), 7vh)`, smaller paddings) and `(max-height: 720px)` (hide
+secondary rows and stats) blocks.
+
+- [ ] Every card, document and device mockup ends above the bottom edge at 1280x600.
+- [ ] Device mockups are sized by height too: `width: min(300px, 26vw, calc((100vh - 150px) * <aspect>))`.
+- [ ] Absolute decorations (stamps, badges) still clear the content they sit next to once the panel is compacted.
 
 ## Mobile (390 x 844)
 
@@ -82,4 +96,6 @@ so WebGL works headless.
 | A tween starts from the wrong value | the timeline was built before the intro finished | build the film in the intro's `onComplete` |
 | A 3D render does not line up with the photo on some screens | the CSS `object-position` and the pose's `coverX` differ | use one number for both; verify at 16:9, 21:9 and portrait |
 | Camera fit puts the eye underground or picks a huge fov | unconstrained least squares | constrain `camHeight` and `fov` in `fit-camera.py` |
+| Cards run off the bottom on laptops | layouts checked only at 1440x900 | short-screen media queries; shoot at 1280x600 and 1366x657 |
+| A marker label covers a header value at the end of a chart | label placed above the line, header value right-aligned | hang the label below the chart |
 | The camera flies into a room and shows a white wall | near plane inside a wall | render the room as a separate scene in a device (scissor viewport) |
