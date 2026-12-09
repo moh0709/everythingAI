@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Byggestyring til håndværkere og gratis beregnere | BYG SMART</title>
+<meta name="description" content="Byggestyring til håndværkere og entreprenører: projekter, tilbud, timer, mangellister og dokumenter i én app, plus 45 gratis beregnere uden login.">
+<meta name="theme-color" content="#1E5FFF">
+<link rel="canonical" href="https://bygsmart.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BYG SMART">
+<meta property="og:title" content="Byggestyring til håndværkere og gratis beregnere | BYG SMART">
+<meta property="og:description" content="Tilbud, timer, opgaver, KS og mangellister i én dansk app – fra første tilbud til aflevering.">
+<meta property="og:url" content="https://bygsmart.com/">
+<meta property="og:image" content="https://bygsmart.com/og/home.png">
+<meta property="og:locale" content="da_DK">
+<link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="omniware/omniware.css">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./omniware/vendor/three.module.min.js","three/addons/":"./omniware/vendor/addons/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Omniware ApS","url":"https://bygsmart.com/","email":"support@bygsmart.com","vatID":"DK45896706","address":{"@type":"PostalAddress","addressLocality":"Gentofte","addressCountry":"DK"}},{"@type":"SoftwareApplication","name":"BYG SMART","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android (PWA)","inLanguage":"da","offers":[{"@type":"Offer","name":"Start","price":"0","priceCurrency":"DKK"},{"@type":"Offer","name":"Mester","price":"199","priceCurrency":"DKK"},{"@type":"Offer","name":"Entreprise","price":"499","priceCurrency":"DKK"}],"publisher":{"@type":"Organization","name":"Omniware ApS"}}]}</script>
+</head>
+<body class="is-loading">
+<noscript><div class="noscript">BYG SMART bruger JavaScript til den animerede forside. <a href="https://app.bygsmart.com/#/register">Start gratis</a></div></noscript>
+
+<!-- ============================== LOADER -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__blocks" id="loaderBlocks"></div>
+  <div class="loader__ui">
+    <div class="ld-grid"></div>
+    <div class="ld-mark">
+      <svg viewBox="0 0 100 100" class="ld-logo"><rect class="ld-logo__bg" x="2" y="2" width="96" height="96" rx="22"/><g class="ld-logo__lines"><path d="M19 81V50L42 30L58 44"/><path d="M53 81V48L70 33L87 48V81Z"/><path d="M19 81H87"/><path d="M33 81V62H47V81"/><path d="M62 81V55"/></g></svg>
+      <div class="ld-word">BYG SMART</div>
+    </div>
+    <div class="ld-dim ld-dim--v mono"><i></i><span>SKALA 1:100</span><i></i></div>
+    <div class="ld-count"><span id="loaderNum">0</span><sup>%</sup></div>
+    <div class="ld-status mono"><b id="loaderStatus">Henter tegninger</b><br>bygsmart.com</div>
+    <div class="ld-bar"><i id="loaderBar"></i></div>
+  </div>
+</div>
+
+<!-- ============================== HEADER -->
+<header class="hdr" id="hdr" data-theme="light">
+  <a class="hdr__brand" href="#" data-go="top" aria-label="BYG SMART forside">
+    <img src="assets/img/logo-mark.svg" alt="" width="34" height="34"><span>BYG SMART</span>
+  </a>
+  <nav class="hdr__nav" aria-label="Hovedmenu">
+    <a href="#" data-go="projekt">Sådan virker det</a>
+    <a href="#" data-go="ai">Funktioner</a>
+    <a href="#" data-go="fag">Faggrupper</a>
+    <a href="#" data-go="priser">Priser</a>
+    <a href="https://bygsmart.com/beregnere/">Beregnere <em>Gratis</em></a>
+  </nav>
+  <div class="hdr__act">
+    <a class="hdr__login" href="https://app.bygsmart.com/#/login?ref=home-nav">Log ind</a>
+    <a class="btn btn--blue btn--sm" href="https://app.bygsmart.com/#/register?ref=home-nav">Start gratis</a>
+  </div>
+</header>
+
+<main class="film" id="film">
+
+  <!-- ============================== 3D: the villa (shared by several scenes) -->
+  <section class="layer is-first house" id="house" aria-hidden="true">
+    <div class="house__sky" id="duskSky"></div>
+    <canvas class="canvas3d" id="house3d"></canvas>
+    <div class="labels3d" id="labels3d"></div>
+  </section>
+
+  <!-- ============================== HERO -->
+  <section class="layer is-first hero" id="hero">
+    <div class="hero__copy">
+      <p class="kicker mono"><i class="kicker__bars" aria-hidden="true"></i>Til tømrer, murer, maler, VVS, el og entreprenør</p>
+      <h1 class="hero__title">Byggestyring<br>til håndværkere</h1>
+      <p class="hero__lede">Tilbud, timer, opgaver, KS og mangellister i én dansk app – fra første tilbud til aflevering. Til mesteren med et lille sjak og entreprenøren med underentreprenører.</p>
+      <div class="hero__cta">
+        <a class="btn btn--blue" href="https://app.bygsmart.com/#/register?ref=home-hero">Start gratis</a>
+        <a class="btn btn--ghost" href="https://app.bygsmart.com/#/demo?ref=home-hero-demo">Se demo uden login</a>
+      </div>
+      <p class="hero__diy">Bygger du selv? <a href="https://bygsmart.com/beregnere/">Brug de 45 gratis beregnere uden login</a></p>
+      <ul class="trust"><li>Data i EU</li><li>2-faktor sikkerhed</li><li>Dansk support</li></ul>
+    </div>
+    <div class="hero__ruler mono" aria-hidden="true"><i></i><span>LOFT · 2500</span><i></i></div>
+    <div class="hero__scroll mono" aria-hidden="true">Scroll og se et byggeri blive til <span>↓</span></div>
+  </section>
+
+  <!-- ============================== STEPS over the 3D -->
+  <section class="layer steps" id="steps">
+    <!-- 01 BBR -->
+    <article class="step step--l" id="stepBbr">
+      <p class="chip"><b>01</b> Opret projekt</p>
+      <h2 class="step__title">Start med<br>adressen.</h2>
+      <p class="step__text">Slå adressen op i BBR og hent bygningens data automatisk: anvendelse, byggeår, arealer, tag og ydervæg – og en tydelig advarsel, hvis der kan være asbest.</p>
+      <div class="card card--bbr">
+        <div class="card__bar"><span>Nyt projekt</span><em>Demodata</em></div>
+        <div class="field"><span class="field__l">Adresse</span><span class="field__v"><b id="bbrAddr">Byggevej 12, 8240 Risskov</b><i class="caret"></i></span></div>
+        <div class="bbr__head"><span class="mono">BBR · Bygningsdata</span><span class="ok">Fundet</span></div>
+        <dl class="bbr__rows">
+          <div><dt>Anvendelse</dt><dd>Fritliggende enfamiliehus</dd></div>
+          <div><dt>Byggeår</dt><dd>2026 · under opførelse</dd></div>
+          <div><dt>Bebygget areal</dt><dd>141 m²</dd></div>
+          <div><dt>Tag</dt><dd>Metalplader</dd></div>
+          <div><dt>Ydervæg</dt><dd>Mursten</dd></div>
+          <div class="is-good"><dt>Asbest</dt><dd>Ingen advarsel</dd></div>
+        </dl>
+        <p class="card__foot mono">Kilde: BBR via Datafordeleren</p>
+      </div>
+    </article>
+
+    <!-- 02 Beregn -->
+    <article class="step step--r" id="stepCalc">
+      <p class="chip"><b>02</b> Beregn</p>
+      <h2 class="step__title">Indtast målene.<br>Vi regner resten ud.</h2>
+      <p class="step__text">95 beregnere fordelt på 16 fagområder – fra fundament til aflevering, bygget til danske normer. Mængderne går direkte videre til tilbuddet.</p>
+      <div class="card card--calc">
+        <div class="calc__head"><b>Betonvolumen</b><span class="tag">Beton &amp; Armering</span></div>
+        <div class="calc__rows">
+          <div><span>Form</span><b>Plade / gulv</b></div>
+          <div><span>Areal</span><b><i data-count="cArea" data-format="int">0</i> m²</b></div>
+          <div><span>Tykkelse</span><b><i data-count="cThick" data-format="int">0</i> mm</b></div>
+          <div><span>Spild</span><b><i data-count="cWaste" data-format="int">0</i> %</b></div>
+        </div>
+        <div class="calc__res"><span>Resultat</span><b><i data-count="cRes" data-format="1dp">0,0</i> m³</b></div>
+        <div class="calc__foot"><span class="mono">areal × tykkelse × (1 + spild)</span><span class="calc__send">Læg i tilbud →</span></div>
+      </div>
+      <ul class="stats3">
+        <li><b data-count="sFree" data-format="int">0</b><span>gratis beregnere online, uden login</span></li>
+        <li><b data-count="sApp" data-format="int">0</b><span>beregnere i appen</span></li>
+        <li><b data-count="sFag" data-format="int">0</b><span>fagområder dækket</span></li>
+      </ul>
+    </article>
+
+    <!-- 03 Planlæg -->
+    <article class="step step--l step--plan" id="stepPlan">
+      <p class="chip"><b>03</b> Planlæg</p>
+      <h2 class="step__title">Planlæg<br>som en proff.</h2>
+      <p class="step__text">Gantt, kalender og opgaver – ét sted. Træk i tidslinjen, fordel sjak og se afhængigheder, før de bliver til forsinkelser.</p>
+    </article>
+
+    <div class="card card--gantt" id="gantt">
+        <div class="gantt__head"><b>Tidsplan · Villa, Risskov</b><span class="mono">Uge <b id="weekNum">18</b></span></div>
+        <div class="gantt__body">
+          <div class="gantt__weeks mono" id="ganttWeeks"></div>
+          <div class="gantt__rows" id="ganttRows"></div>
+          <div class="gantt__today" id="ganttToday"><span class="mono">I dag</span></div>
+        </div>
+    </div>
+
+    <!-- 04 AR -->
+    <article class="step step--l step--ar" id="stepAr">
+      <p class="chip"><b>04</b> Mål op · 3D &amp; AR</p>
+      <h2 class="step__title">Se rummet,<br>før du bygger.</h2>
+      <p class="step__text">Kortlæg rum i 3D og augmented reality direkte fra telefonen. Mål vægge, døre og vinduer – og send målene direkte videre til beregnerne.</p>
+    </article>
+    <div class="phone" id="phone" aria-hidden="true">
+      <div class="phone__top"><span>RoomMapper</span><em>AR</em></div>
+      <div class="phone__reticle"></div>
+      <div class="phone__bottom">
+        <div class="phone__res mono" id="arRes">4,2 × 3,6 × 2,5 m · 15,1 m²</div>
+        <div class="phone__btn">Send til beregner →</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== AI ASSISTANT -->
+  <section class="layer ai" id="ai">
+    <div class="ai__photo"><img src="assets/img/voice.webp" alt="Tømrer stiller et spørgsmål til BYG SMART-assistenten på byggepladsen" width="1200" height="1500"></div>
+    <div class="ai__copy">
+      <p class="kicker mono kicker--light">AI-byggeassistent</p>
+      <h2 class="ai__title">Spørg om alt.<br>Få svar med<br>det samme.</h2>
+      <p class="ai__text">Chat eller tal med assistenten håndfrit på byggepladsen. Den kender BR18, dine mål og dit projekt – og svarer på dansk.</p>
+      <p class="ai__by mono">Drevet af Google Gemini</p>
+    </div>
+    <div class="chat" id="chat">
+      <div class="chat__head"><b>Byggeassistent</b><span><i></i>Online · hands-free</span></div>
+      <div class="chat__body">
+        <span class="chip chip--ink">BR18</span>
+        <p class="bubble bubble--me" id="chatQ">Hvilken U-værdi kræver BR18 ved ombygning af en ydervæg?</p>
+        <div class="wave" id="wave" aria-hidden="true"></div>
+        <p class="bubble bubble--ai" id="chatA">Kravet er <b>U ≤ 0,18 W/m²K</b>. Med 250 mm mineraluld (λ 0,034) lander du på ca. 0,13 – godkendt.</p>
+      </div>
+      <div class="chat__input"><span>Stil et spørgsmål…</span><i class="mic"></i></div>
+    </div>
+    <div class="brief" id="brief">
+      <p class="mono">Daglig briefing · I dag</p>
+      <b>Villa, Risskov</b>
+      <p>3 opgaver i dag · 2 udført · 1 i gang</p>
+      <p class="brief__wx"><span>7° · tørt</span>Godt støbevejr</p>
+    </div>
+  </section>
+
+  <!-- ============================== QUOTE -->
+  <section class="layer quote" id="quote">
+    <div class="quote__copy">
+      <p class="kicker mono">Tilbud &amp; indkøb</p>
+      <h2 class="quote__title">Fra idé<br>til faktura.</h2>
+      <p class="quote__text">Byg tilbud, styr indkøb og generér rapporter. Send et professionelt tilbud som PDF – på minutter, ikke aftener. Kunden accepterer digitalt via et link.</p>
+    </div>
+    <div class="doc" id="doc">
+      <div class="doc__top">
+        <div><span class="mono">Tilbud</span><b>#2026-184</b></div>
+        <img src="assets/img/logo-mark.svg" alt="" width="34" height="34">
+      </div>
+      <p class="doc__job">Villa, Risskov · Fundament &amp; sokkel</p>
+      <ul class="doc__lines">
+        <li><span>Udgravning &amp; bortkørsel</span><b><i data-count="q1" data-format="thousands">0</i> kr</b></li>
+        <li><span>Fundament, beton 14,8 m³ <em>fra beregner</em></span><b><i data-count="q2" data-format="thousands">0</i> kr</b></li>
+        <li><span>Murerarbejde, sokkel</span><b><i data-count="q3" data-format="thousands">0</i> kr</b></li>
+        <li><span>Materialer</span><b><i data-count="q4" data-format="thousands">0</i> kr</b></li>
+      </ul>
+      <div class="doc__sum">
+        <div><span>Subtotal</span><b><i data-count="qSub" data-format="thousands">0</i> kr</b></div>
+        <div><span>Moms 25 %</span><b><i data-count="qVat" data-format="thousands">0</i> kr</b></div>
+        <div class="doc__total"><span>I alt inkl. moms</span><b><i data-count="qTot" data-format="thousands">0</i> kr</b></div>
+      </div>
+      <div class="doc__sign"><i></i><span class="mono">Kundens underskrift</span></div>
+      <div class="doc__stamp" id="stamp"><b>Accepteret</b><span class="mono">Digital underskrift</span></div>
+    </div>
+    <div class="send" id="send"><span class="send__btn">Send som PDF &amp; link</span><span class="send__st mono" id="sendSt">Sendt → Set → Accepteret</span></div>
+  </section>
+
+  <!-- ============================== PUNCH LIST / HANDOVER -->
+  <section class="layer punch" id="punch">
+    <div class="punch__copy">
+      <p class="kicker mono">Mangelliste &amp; aflevering</p>
+      <h2 class="punch__title">Aflevér med<br>styr på det hele.</h2>
+      <p class="punch__text">Sæt mangler som pins på plantegningen med foto, følg status til løst, og saml det hele i en afleveringsrapport med signaturfelt.</p>
+    </div>
+    <div class="plan" id="plan">
+      <svg viewBox="0 0 660 470" class="plan__svg" aria-hidden="true">
+        <g class="plan__walls">
+          <path d="M20 450V20H245V450Z"/><path d="M245 410V100H560V410"/><path d="M20 250H130M165 250H245"/><path d="M130 100H245"/><path d="M380 100V250M380 290V410"/><path d="M245 270H330M365 270H380"/>
+        </g>
+        <g class="plan__win"><path d="M45 450H210"/><path d="M20 120V190"/><path d="M420 410H530"/><path d="M560 160V240"/></g>
+        <g class="plan__door"><path d="M262 410a46 46 0 0 1 46 -46"/><path d="M130 250a35 35 0 0 0 35 -35"/></g>
+        <g class="plan__txt mono"><text x="60" y="360">STUE / KØKKEN</text><text x="60" y="150">SOVEVÆRELSE</text><text x="410" y="180">BAD</text><text x="270" y="350">ENTRÉ</text><text x="410" y="350">BRYGGERS</text></g>
+      </svg>
+      <button class="pin" style="left:24%;top:88%" data-n="1" type="button" aria-label="Mangel 1">1</button>
+      <button class="pin" style="left:44.5%;top:72%" data-n="2" type="button" aria-label="Mangel 2">2</button>
+      <button class="pin" style="left:15%;top:60%" data-n="3" type="button" aria-label="Mangel 3">3</button>
+      <button class="pin" style="left:72%;top:76%" data-n="4" type="button" aria-label="Mangel 4">4</button>
+    </div>
+    <div class="list card" id="punchList">
+      <div class="list__head"><b>Mangelliste</b><span class="mono"><b data-count="pDone" data-format="int">0</b>/4 løst</span></div>
+      <ul>
+        <li data-n="1"><img src="assets/img/interior.webp" alt="" style="object-position:62% 40%"><div><b>Fuge ved vinduesparti</b><span>Stue · Foto vedhæftet</span></div><em>Åben</em></li>
+        <li data-n="2"><img src="assets/img/villa.webp" alt="" style="object-position:47% 70%"><div><b>Manglende dørstop</b><span>Entré · Tildelt KL</span></div><em>Åben</em></li>
+        <li data-n="3"><img src="assets/img/interior.webp" alt="" style="object-position:40% 85%"><div><b>Skjold på gulv</b><span>Køkken · Tildelt AS</span></div><em>Åben</em></li>
+        <li data-n="4"><img src="assets/img/fag-maler.webp" alt="" style="object-position:70% 30%"><div><b>Efterreparation af maling</b><span>Bryggers · Tildelt MJ</span></div><em>Åben</em></li>
+      </ul>
+      <div class="list__report" id="report"><i></i><div><b>Afleveringsrapport.pdf</b><span>Statusoverblik · signaturfelt · klar til underskrift</span></div></div>
+    </div>
+  </section>
+
+  <!-- ============================== REVEAL: the finished villa -->
+  <section class="layer reveal" id="reveal">
+    <img class="reveal__img" id="villaImg" src="assets/img/villa.webp" alt="Den færdige villa i blå time – to sammenbyggede gavlhuse i lys tegl" width="2560" height="1440">
+    <img class="reveal__img reveal__img--in" id="interiorImg" src="assets/img/interior.webp" alt="Lyst køkken-alrum under hvælvet gavlloft i den færdige villa" width="2560" height="1440">
+    <div class="reveal__shade" id="revealShade"></div>
+    <div class="reveal__copy" id="revealA">
+      <p class="kicker mono kicker--light">Uge 31 · Afleveret</p>
+      <h2 class="reveal__title">Fra første tilbud<br>til aflevering.</h2>
+      <p class="reveal__text">Tilbud, timer, opgaver, KS og mangellister i én dansk app.</p>
+    </div>
+    <div class="reveal__copy reveal__copy--b" id="revealB">
+      <p class="kicker mono kicker--light">Ikke en mockup</p>
+      <h2 class="reveal__title">Overblikket er<br>lige ved hånden.</h2>
+      <p class="reveal__text">Et rigtigt projektoverblik fra platformen – færdiggørelse, performance-score, budget og team samlet ét sted. På mobil, tablet og computer. Online som offline.</p>
+    </div>
+    <figure class="tablet" id="tablet"><img src="assets/img/own-app.webp" alt="Skærmbillede af BYG SMART – projektoverblik med performance, budget og team" width="1400" height="1050"></figure>
+  </section>
+
+  <!-- ============================== TRADES (horizontal) -->
+  <section class="layer fag" id="fag">
+    <div class="track fag__track" id="fagTrack">
+      <div class="fag__intro">
+        <p class="kicker mono">Fra byggepladsen</p>
+        <h2 class="fag__title">Bygget til<br>de hænder,<br>der bruger det.</h2>
+        <p class="fag__text">Håndværkere, entreprenører og bygherrer bruger BYG SMART til forskellige ting. Hvert fag får sine egne arbejdsgange, beregnere og funktioner.</p>
+      </div>
+      <article class="fcard"><img src="assets/img/fag-tomrer.webp" alt="Tømrer afmærker et stolpemål" loading="eager"><div><span class="mono">01</span><h3>Tømrere</h3><p>Skeletvægge, gips, lægter, loft og gulv – tilbud direkte fra beregningerne.</p></div></article>
+      <article class="fcard"><img src="assets/img/fag-murer.webp" alt="Murer lægger lyse mursten"><div><span class="mono">02</span><h3>Murere</h3><p>Mursten og blokke, mørtel, puds, beton og fundablokke – send tilbud på tallene.</p></div></article>
+      <article class="fcard"><img src="assets/img/fag-elektriker.webp" alt="Elektriker ved en eltavle"><div><span class="mono">03</span><h3>Elektrikere</h3><p>Lyspunkter, solpaneler og tilbagebetaling – timer og dokumentation samlet pr. sag.</p></div></article>
+      <article class="fcard"><img src="assets/img/fag-vvs.webp" alt="VVS-installatør lægger gulvvarme"><div><span class="mono">04</span><h3>VVS</h3><p>Rørlængde til gulvvarme, vandflow og fald mod afløb – tegninger og timer pr. sag.</p></div></article>
+      <article class="fcard"><img src="assets/img/fag-maler.webp" alt="Maler ruller hvid maling på en væg"><div><span class="mono">05</span><h3>Malere</h3><p>Maling, grunder og spartel ud fra væg- og loftareal – mål rummet med kameraet.</p></div></article>
+      <article class="fcard"><img src="assets/img/fag-entreprenor.webp" alt="Entreprenør gennemgår tidsplanen på en tablet"><div><span class="mono">06</span><h3>Entreprenører</h3><p>Gantt over sagerne, timer og godkendelse, dokumenter med revisioner og mangelliste.</p></div></article>
+      <div class="fag__more">
+        <p>Også til bygherrer, tagdækkere, gulvlæggere, anlægsgartnere, smede, glarmestre, kloakmestre og nedrivning.</p>
+        <a class="btn btn--ghost" href="https://bygsmart.com/til/">Se alle 14 faggrupper</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== NUMBERS + SOURCES -->
+  <section class="layer tal" id="tal">
+    <p class="kicker mono">Bygget til danske håndværkere og bygherrer</p>
+    <div class="tal__grid">
+      <div><b data-count="t45" data-format="int">0</b><span>gratis beregnere online, uden login</span></div>
+      <div><b data-count="t95" data-format="int">0</b><span>beregnere i appen</span></div>
+      <div><b data-count="t238" data-format="int">0</b><span>regler &amp; standarder indbygget</span></div>
+      <div><b data-count="t16" data-format="int">0</b><span>fagområder dækket</span></div>
+    </div>
+    <div class="tal__src">
+      <p class="mono">Data &amp; regler fra de officielle danske kilder</p>
+      <div class="marquee" id="srcMarquee"><span>BR18</span><span>BBR</span><span>SBi-anvisninger</span><span>Dansk Standard</span><span>AB18</span><span>Arbejdstilsynet</span></div>
+    </div>
+    <ul class="tal__sec">
+      <li><b>Data i EU</b>Opbevares i EU</li>
+      <li><b>2-faktor login</b>TOTP via authenticator</li>
+      <li><b>Kryptering</b>TLS og AES-256</li>
+      <li><b>GDPR</b>Se, eksportér, slet</li>
+      <li><b>Dansk support</b>Svar inden for én arbejdsdag</li>
+    </ul>
+  </section>
+
+  <!-- ============================== AI AGENTS -->
+  <section class="layer agents" id="agents">
+    <div class="agents__copy">
+      <p class="kicker mono kicker--light">AI-agenter</p>
+      <h2 class="agents__title">Brug BygSmart<br>direkte fra<br>din AI-app.</h2>
+      <p class="agents__text">Spørg om dine projekter, få styr på opgaver, registrér timer og byg tilbud – med de samme beregnere og regler som i appen.</p>
+      <ul class="apps"><li>ChatGPT</li><li>Claude</li><li>Claude Code</li><li>Codex</li><li>Cursor</li><li>Perplexity</li><li>og andre AI-apps</li></ul>
+    </div>
+    <div class="mcp card" id="mcp">
+      <p class="mono">Indstillinger → AI-assistenter</p>
+      <h3>Kopiér adressen</h3>
+      <div class="mcp__field"><code id="mcpUrl">https://app.bygsmart.com/api/mcp</code><span class="mcp__copy" id="mcpCopy">Kopiér</span></div>
+      <ol class="mcp__steps">
+        <li>Log ind på app.bygsmart.com</li><li>Åbn Indstillinger → AI-assistenter</li><li>Kopiér adressen</li><li>Tilføj BygSmart i din AI-app</li><li>Godkend adgangen</li>
+      </ol>
+      <p class="mcp__note">Du logger selv ind – din adgangskode deles aldrig med AI-appen.</p>
+      <a class="mcp__link" href="https://bygsmart.com/ai-agenter/">Sådan forbinder du →</a>
+    </div>
+  </section>
+
+  <!-- ============================== PRICES -->
+  <section class="layer priser" id="priser">
+    <div class="priser__head">
+      <p class="kicker mono">Priser</p>
+      <h2 class="priser__title">Fra gratis til fuld<br>virksomhedsløsning.</h2>
+      <p class="priser__text">Start gratis som bygherre, eller væk hele teamet op med Mester og Entreprise. Ingen binding, ingen overraskelser.</p>
+    </div>
+    <div class="plans">
+      <article class="plan-c"><h3>Start</h3><p class="plan-c__for">Til gør-det-selv og enkeltstående opgaver</p><p class="plan-c__p"><b>0 kr</b><span>Gratis for altid</span></p><ul><li>1 aktivt projekt</li><li>BBR-opslag</li><li>Alle basisberegnere (uden statik)</li><li>Viden &amp; reglement</li></ul><a class="btn btn--ghost" href="https://app.bygsmart.com/#/register?ref=home-pricing-start">Kom i gang</a></article>
+      <article class="plan-c"><h3>Mester</h3><p class="plan-c__for">Til håndværkeren med et lille team</p><p class="plan-c__p"><b>199 kr</b><span>pr. md. / bruger, ekskl. moms</span></p><ul><li>5 aktive projekter</li><li>Statiske beregnere</li><li>Tidsregistrering og godkendelse</li><li>KS &amp; fotodokumentation</li></ul><a class="btn btn--ghost" href="https://app.bygsmart.com/#/register?ref=home-pricing-mester">Opret konto</a></article>
+      <article class="plan-c plan-c--hot"><p class="plan-c__badge mono">Prøv gratis i 14 dage</p><h3>Entreprise</h3><p class="plan-c__for">Til virksomheden der styrer underentreprenører</p><p class="plan-c__p"><b>499 kr</b><span>pr. md. / bruger, ekskl. moms</span></p><ul><li>Ubegrænsede projekter</li><li>Alle beregnere &amp; værktøjer</li><li>1.000 AI-beskeder/dag</li><li>Fuldt team med underentreprenører</li></ul><a class="btn btn--white" href="https://app.bygsmart.com/#/register?ref=home-pricing-entreprise">Prøv Entreprise</a></article>
+      <article class="plan-c"><h3>Koncern</h3><p class="plan-c__for">Skræddersyet løsning til større firmaer</p><p class="plan-c__p"><b>Kontakt os</b><span>Skræddersyet pris</span></p><ul><li>Alt i Entreprise</li><li>API-integration</li><li>Dedikeret support</li><li>Eget logo på rapporter</li></ul><a class="btn btn--ghost" href="https://bygsmart.com/kontakt/">Kontakt salg</a></article>
+    </div>
+    <p class="priser__note">Alle priser er ekskl. moms. <a href="https://bygsmart.com/priser/">Se alle priser &amp; detaljer →</a></p>
+  </section>
+
+  <!-- ============================== CTA -->
+  <section class="layer cta" id="cta">
+    <div class="cta__grid" aria-hidden="true"></div>
+    <img class="cta__mark" src="assets/img/logo-mark-white.svg" alt="" width="120" height="120">
+    <h2 class="cta__title">Klar til at bygge<br>smartere?</h2>
+    <p class="cta__text">Start dit projekt i dag. Gratis at komme i gang – ingen binding.</p>
+    <div class="cta__btns">
+      <a class="btn btn--white btn--lg" href="https://app.bygsmart.com/#/register?ref=home-cta-band">Start dit projekt</a>
+      <a class="btn btn--line btn--lg" href="https://app.bygsmart.com/#/demo?ref=home-cta-band-demo">Se demo uden login</a>
+    </div>
+    <p class="cta__small mono">Få appen på mobilen · ingen App Store · scroll videre for spørgsmål ↓</p>
+  </section>
+</main>
+
+<div class="scroller" id="scroller" aria-hidden="true"></div>
+
+<!-- ============================== AFTER THE FILM: normal page flow -->
+<div class="after" id="after">
+  <section class="faq" id="faq">
+    <p class="kicker mono">Spørgsmål &amp; svar</p>
+    <h2 class="faq__title">Ofte stillede spørgsmål om BYG SMART</h2>
+    <div class="faq__list">
+      <details><summary>Hvad er BYG SMART?</summary><p>BYG SMART er en dansk byggestyringsplatform til håndværkere, entreprenører og bygherrer. Den samler en AI-byggeassistent, 95 BR18-beregnere, Gantt-planlægning og opgaver, 3D/AR-opmåling, tilbud og mangellister i én app — data opbevares i EU.</p></details>
+      <details><summary>Hvem er BYG SMART til?</summary><p>BYG SMART er bygget til danske håndværkere og bygherrer. Start-planen passer til private bygherrer med ét projekt, mens Mester og Entreprise er til håndværksvirksomheder og entreprenører med flere projekter og medarbejdere.</p></details>
+      <details><summary>Hvordan kommer jeg i gang med byggestyring?</summary><p>Afgræns arbejdet, læg et projektbudget, beregn materialemængderne, og fordel opgaver med ansvar og datoer. Saml tegninger, billeder og mangler på projektet undervejs. Følg vores <a href="https://bygsmart.com/guides/">guide til byggestyring</a>, og prøv den gratis <a href="https://bygsmart.com/beregnere/projektbudget/">projektbudgetberegner</a>, før du opretter et projekt i appen.</p></details>
+      <details><summary>Hvad koster BYG SMART?</summary><p>Start er gratis. Mester koster 199 kr/md og Entreprise 499 kr/md pr. bruger; ved årlig betaling koster Mester 1.910 kr/år og Entreprise 4.790 kr/år pr. bruger, ekskl. moms. Koncern prissættes efter aftale, og der er ingen binding. Se alle detaljer på <a href="https://bygsmart.com/priser/">prissiden</a>.</p></details>
+      <details><summary>Hvilke byggeregler bygger beregnerne på?</summary><p>Beregnerne og AI-assistenten bygger på Bygningsreglementet (BR18) samt SBi-anvisninger, Dansk Standard, AB18 og Arbejdstilsynets regler — i alt 238 regler og standarder. Se dem i <a href="https://bygsmart.com/br18/">BR18-kataloget</a>.</p></details>
+      <details><summary>Kan jeg bruge BYG SMART på telefonen og uden internet?</summary><p>Ja. BYG SMART kan installeres som app på hjemmeskærmen (iOS og Android) direkte fra browseren. Tegninger, tjeklister og timeregistrering virker offline og synkroniserer, når du er online igen.</p></details>
+      <details><summary>Hvor gemmes mine data?</summary><p>Data opbevares i EU, og du kan slå 2-faktor-login til på din konto. Læs mere i <a href="https://bygsmart.com/privatliv/">privatlivspolitikken</a>.</p></details>
+    </div>
+  </section>
+  <footer class="foot">
+    <div class="foot__brand">
+      <a class="hdr__brand" href="#" data-go="top"><img src="assets/img/logo-mark.svg" alt="" width="34" height="34"><span>BYG SMART</span></a>
+      <p>Byggestyring for danske håndværkere og bygherrer. Planlæg, byg og renovér – overblikket er lige ved hånden.</p>
+    </div>
+    <nav class="foot__cols" aria-label="Sidefod">
+      <div><b>Produkt</b><a href="https://bygsmart.com/funktioner/">Funktioner</a><a href="https://bygsmart.com/til/">Til faggrupper</a><a href="https://bygsmart.com/ai-agenter/">AI-agenter</a><a href="https://bygsmart.com/om-bygsmart/">Om BYG SMART</a><a href="https://bygsmart.com/priser/">Priser</a><a href="https://bygsmart.com/byggeguide/">Byggeguide</a></div>
+      <div><b>Ressourcer</b><a href="https://bygsmart.com/hjaelp/">Hjælp</a><a href="https://bygsmart.com/br18/">BR18-katalog</a><a href="https://bygsmart.com/beregnere/">Gratis beregnere</a><a href="https://bygsmart.com/guides/">Guides</a><a href="https://bygsmart.com/skabeloner/">Gratis skabeloner</a><a href="https://bygsmart.com/kontakt/">Kontakt</a></div>
+      <div><b>Juridisk</b><a href="https://bygsmart.com/privatliv/">Privatliv</a><a href="https://bygsmart.com/vilkaar/">Vilkår</a><a href="https://bygsmart.com/gdpr/">GDPR</a><a href="https://bygsmart.com/cookies/">Cookies</a><a href="https://bygsmart.com/om-os/">Om os</a></div>
+    </nav>
+    <p class="foot__legal">BYG SMART er et produkt fra Omniware ApS · CVR 45896706 · <a href="mailto:support@bygsmart.com">support@bygsmart.com</a> · © 2026 Omniware ApS · Bygget i Danmark</p>
+    <p class="foot__engine mono">Forsiden er bygget med OMNIWARE Website Design Engine</p>
+  </footer>
+</div>
+
+<script src="omniware/vendor/gsap.min.js"></script>
+<script src="omniware/vendor/ScrollTrigger.min.js"></script>
+<script src="omniware/vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

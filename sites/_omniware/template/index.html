@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__NAME__</title>
+<meta name="description" content="__NAME__ — built with the OMNIWARE Website Design Engine.">
+<link rel="stylesheet" href="omniware/omniware.css">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./omniware/vendor/three.module.min.js","three/addons/":"./omniware/vendor/addons/"}}</script>
+</head>
+<body class="is-loading">
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <div class="loader__blocks" id="loaderBlocks"></div>
+    <div class="loader__ui">
+      <div class="ld-word">__NAME__</div>
+      <div class="ld-num"><span id="loaderNum">0</span>%</div>
+      <div class="ld-status" id="loaderStatus">Loading</div>
+      <div class="ld-bar"><i id="loaderBar"></i></div>
+    </div>
+  </div>
+
+  <header class="hdr" id="hdr" data-theme="light">
+    <a class="hdr__logo" href="#" data-go="top">__NAME__</a>
+    <nav class="hdr__nav"><a href="#" data-go="work">Work</a><a href="#" data-go="numbers">Numbers</a><a href="#" data-go="contact">Contact</a></nav>
+  </header>
+
+  <main class="film" id="film">
+    <!-- 0: hero with a 3D object -->
+    <section class="layer is-first hero" id="hero">
+      <canvas class="canvas3d" id="stage"></canvas>
+      <h1 class="hero__title">Build<br>something<br>unforgettable.</h1>
+      <p class="hero__lede">Scroll. Everything on this page is driven by one timeline.</p>
+    </section>
+    <!-- 1: horizontal track -->
+    <section class="layer work" id="work">
+      <div class="track" id="track">
+        <article class="card"><span class="mono">01</span><h2>Storyboard<br>in units</h2></article>
+        <article class="card"><span class="mono">02</span><h2>One master<br>timeline</h2></article>
+        <article class="card"><span class="mono">03</span><h2>3D where it<br>earns its keep</h2></article>
+        <article class="card"><span class="mono">04</span><h2>Shoot, look,<br>fix, repeat</h2></article>
+      </div>
+    </section>
+    <!-- 2: numbers -->
+    <section class="layer numbers" id="numbers">
+      <h2 class="numbers__title">By the numbers</h2>
+      <div class="numbers__grid">
+        <div><b data-count="scenes" data-format="pad2">00</b><span>scenes</span></div>
+        <div><b data-count="units" data-format="int">0</b><span>timeline units</span></div>
+        <div><b data-count="fps" data-format="int">0</b><span>fps target</span></div>
+      </div>
+      <svg class="numbers__line" viewBox="0 0 600 60" aria-hidden="true"><path d="M0 50 C150 50 150 10 300 10 S450 50 600 30"/></svg>
+    </section>
+    <!-- 3: CTA -->
+    <section class="layer cta" id="contact">
+      <h2 class="cta__title">Let's make<br>yours.</h2>
+      <a class="btn" href="mailto:hello@example.com">Start a project</a>
+    </section>
+  </main>
+  <div class="scroller" id="scroller" aria-hidden="true"></div>
+
+  <script src="omniware/vendor/gsap.min.js"></script>
+  <script src="omniware/vendor/ScrollTrigger.min.js"></script>
+  <script src="omniware/vendor/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

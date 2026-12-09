@@ -1,0 +1,56 @@
+/* ==========================================================================
+   OMNIWARE Website Design Engine: base styles for a scroll film.
+   Sites add their own theme on top (colours, type, scene layouts).
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body.is-loading { overflow: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+/* --- The film: one fixed stage, absolute full-screen layers ---------------- */
+.film { position: fixed; inset: 0; overflow: hidden; z-index: 1; }
+.layer { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+.layer.is-first { visibility: visible; }
+.scroller { width: 1px; height: 100vh; pointer-events: none; }
+.canvas3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.veil { position: absolute; inset: 0; z-index: 50; background: #000; opacity: 0; pointer-events: none; }
+
+/* Frames: stacked full-bleed images for crossfades/time-lapses. */
+.frames { position: absolute; inset: 0; pointer-events: none; }
+.frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Masked lines for revealLines() */
+.ln { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.lni { display: block; will-change: transform; }
+
+/* Horizontal track */
+.track { position: absolute; top: 0; left: 0; height: 100%; display: flex; will-change: transform; }
+
+/* Hotspots (createHotspots) only take pointer events while live */
+.hotspots { position: absolute; inset: 0; pointer-events: none; }
+.hotspots.is-live .hotspot { pointer-events: auto; }
+.hotspot { position: absolute; display: block; }
+
+/* Loader: block grid exit */
+.loader { position: fixed; inset: 0; z-index: 100; }
+.loader__blocks { position: absolute; inset: 0; display: grid; }
+.loader__blocks i { display: block; margin: -1px; background: currentColor; }
+.loader__ui { position: absolute; inset: 0; }
+
+/* Note for sites: a fully opaque layer above a WebGL canvas can make some
+   compositors (seen in SwiftShader/Chromium) skip drawing parts of the canvas.
+   If a canvas region goes missing under an opaque panel, give that panel a
+   99.6% alpha background, e.g. rgba(24,25,28,.996). */
+
+@media (prefers-reduced-motion: reduce) {
+  .lni { will-change: auto; }
+}
