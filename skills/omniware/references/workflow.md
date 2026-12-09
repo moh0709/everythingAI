@@ -103,9 +103,16 @@ node sites/_omniware/tools/sync-engine.mjs sites/my-brand
 git add sites/my-brand sites/_omniware && git commit && git push
 ```
 
+Give the person something to watch: `tools/record.mjs` renders the film to an
+MP4 (desktop, and `--mobile`), which you can send as a file.
+
 Publish with `publish_files` (artifacts server): every file of the site,
 including `omniware/`, excluding `.shots/`. Read the artifacts `guide` pages
-topic first in a session. Then report to the person:
+topic first in a session. Do not publish a page that carries a real
+organization's name, logo, domain or legal details as an artifact, even when the
+person says it is theirs: deliver it as files (repository branch, preview video,
+screenshots) for them to deploy on their own domain. Concept sites with a
+neutral placeholder brand can be published. Then report to the person:
 
 - the link, and what each scene does (short);
 - what was verified, and on what (headless Chromium with SwiftShader is not a

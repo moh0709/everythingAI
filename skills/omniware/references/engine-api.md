@@ -148,6 +148,7 @@ node sites/_omniware/tools/new-site.mjs <slug> "Name"     # scaffold
 node sites/_omniware/tools/sync-engine.mjs sites/<slug>   # copy engine into site
 node sites/_omniware/tools/shoot.mjs sites/<slug> --t every:1 --sheet --freeze --query fast
      # --t list|all|every:N (labels allowed)  --mobile  --w --h  --scale 2  --out dir  --wait ms
+node sites/_omniware/tools/record.mjs sites/<slug> /tmp/film --speed 0.5 --fps 24 # MP4 preview (--mobile)
 python3 sites/_omniware/tools/fit-camera.py pairs.json    # camera that matches a photo
 ```
 

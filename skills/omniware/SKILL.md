@@ -65,9 +65,12 @@ Full detail: `references/workflow.md`. Never skip phase 1 or phase 6.
    reshoot. Then test interaction (nav, wheel, links, after-content).
    `references/qa-checklist.md` lists the checks and the known pitfalls.
 7. **Ship.** `tools/sync-engine.mjs sites/<slug>` (the site carries its own copy
-   of the engine), commit, push, publish as an artifact (all files, not `.shots`)
+   of the engine), commit, push, render a preview video (`tools/record.mjs`),
    and report: what was built, what was verified, what needs a real device,
-   anything in the old content that was wrong.
+   anything in the old content that was wrong. Concept sites with a placeholder
+   brand can be published as an artifact (all files, not `.shots`); a site
+   carrying a real organization's name and branding is delivered as files and
+   video for the person to deploy on their own domain.
 
 ## Core rules
 
@@ -116,6 +119,7 @@ sites/_omniware/
   tools/new-site.mjs   scaffold a site
   tools/sync-engine.mjs copy the engine into a site
   tools/shoot.mjs      screenshots at units, contact sheet, JS error report
+  tools/record.mjs     render the film to an MP4 preview, frame by frame
   tools/fit-camera.py  fit a 3D camera to a photo (for render-to-photo dissolves)
 ```
 

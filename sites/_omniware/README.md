@@ -26,6 +26,7 @@ node sites/_omniware/tools/sync-engine.mjs sites/my-brand # before shipping
 | `tools/new-site.mjs` | scaffold a site from the template |
 | `tools/sync-engine.mjs` | copy the runtime into a site (each site is self-contained) |
 | `tools/shoot.mjs` | screenshots at any units, contact sheet, error report (Playwright + SwiftShader) |
+| `tools/record.mjs` | render the film frame by frame to an MP4 preview (needs ffmpeg) |
 | `tools/fit-camera.py` | fit a 3D camera to a photo, for render-to-photo dissolves (example: `fit-camera.example.json`) |
 
 ## Sites built with it
