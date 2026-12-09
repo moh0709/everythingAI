@@ -49,6 +49,7 @@ export function createFilm(opts = {}) {
   const navLinks = nav ? $$(navSelector).filter((a) => a.closest(header || 'body')) : [];
   let st = null, t = 0, lastTheme = '', lastNav = null;
   let frozen = null; // a fixed clock for deterministic screenshots
+  let startedAt = 0;
 
   function themeAt(time) {
     let name = themes[0][1];
@@ -100,6 +101,9 @@ export function createFilm(opts = {}) {
     /** smooth-scroll to a label or unit; duration scales with distance */
     go(target, { duration } = {}) {
       if (!st) return;
+      // ScrollTrigger's first refresh (right after start) would cancel the animation
+      const age = performance.now() - startedAt;
+      if (age < 450) { setTimeout(() => film.go(target, { duration }), 450 - age); return; }
       const y = film.scrollFor(target);
       const dist = Math.abs(y - window.scrollY) / window.innerHeight;
       lenis.scrollTo(y, {
@@ -134,6 +138,7 @@ export function createFilm(opts = {}) {
       }));
       onResize(() => { resizers.forEach((fn) => fn()); ScrollTrigger.refresh(); });
       lenis.start();
+      startedAt = performance.now();
       const q = new URLSearchParams(location.search);
       if (q.has('t')) film.jump(Number.isNaN(+q.get('t')) ? q.get('t') : +q.get('t'));
       return film;
