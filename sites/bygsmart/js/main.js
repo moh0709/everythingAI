@@ -332,7 +332,16 @@ function buildFilm() {
   typewriter(film, '#mcpUrl', { at: 40.25, dur: 0.6 });
   classWindow(film, '#mcpCopy', 'is-done', 40.95);
   const copyBtn = $('#mcpCopy');
-  film.onUpdate((t) => { const v = t >= 40.95 ? 'Kopieret ✓' : 'Kopiér'; if (copyBtn.textContent !== v) copyBtn.textContent = v; });
+  const copyLabel = (t) => (t >= 40.95 ? 'Kopieret ✓' : 'Kopiér');
+  film.onUpdate((t) => { const v = copyLabel(t); if (copyBtn.textContent !== v) copyBtn.textContent = v; });
+  // the real button copies the address too (the film only acts it out)
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('https://app.bygsmart.com/api/mcp');
+      copyBtn.textContent = 'Kopieret ✓';
+      copyBtn.classList.add('is-done');
+    } catch { /* clipboard blocked: the address stays visible to copy by hand */ }
+  });
 
   /* ---- Prices */
   slideUp(film, { into: '#priser', out: '#agents', at: 41.4, dur: 0.9, push: 0.25 });
